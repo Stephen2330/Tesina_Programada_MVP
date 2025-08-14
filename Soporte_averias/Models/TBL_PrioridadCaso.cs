@@ -23,7 +23,7 @@ namespace Soporte_averias.Models
     
         public int TN_IdPrioridadCaso { get; set; }
 
-		[Required(ErrorMessage = "El nombre es obligatoria")]
+		[Required(ErrorMessage = "El nombre es obligatorio")]
 		public string TC_Nombre { get; set; }
 
 		[Required(ErrorMessage = "La descripción es obligatoria")]

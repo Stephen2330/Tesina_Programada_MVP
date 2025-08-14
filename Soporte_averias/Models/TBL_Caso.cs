@@ -13,32 +13,41 @@ namespace Soporte_averias.Models
     using System.Collections.Generic;
 	using System.ComponentModel.DataAnnotations;
 
-	public partial class TBL_Caso
-	{
+    public partial class TBL_Caso
+    {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TBL_Caso()
+        {
+            this.TBL_DetalleProductoCaso = new HashSet<TBL_DetalleProductoCaso>();
+            this.TBL_Comentario = new HashSet<TBL_Comentario>();
+        }
+
         public int TN_IdCaso { get; set; }
 
-		[Required(ErrorMessage = "La municipalidad es obligatoria")]
-		public Nullable<int> TN_IdMunicipalidad { get; set; }
+        [Required(ErrorMessage = "La municipalidad es obligatoria")]
+        public Nullable<int> TN_IdMunicipalidad { get; set; }
 
-		[Required(ErrorMessage = "El cliente es obligatorio")]
-		public Nullable<int> TN_IdCliente { get; set; }
+        [Required(ErrorMessage = "El cliente es obligatorio")]
+        public Nullable<int> TN_IdCliente { get; set; }
 
-		[Required(ErrorMessage = "El producto es obligatorio")]
-		public Nullable<int> TN_IdProducto { get; set; }
+        public Nullable<int> TN_IdProducto { get; set; }
 
-		[Required(ErrorMessage = "La descripción del caso es obligatoria")]
-		public Nullable<int> TN_IdDescripcionCaso { get; set; }
+        [Required(ErrorMessage = "La descripción es obligatoria")]
+        public Nullable<int> TN_IdDescripcionCaso { get; set; }
+        [Required(ErrorMessage = "La prioridad es obligatoria")]
+        public Nullable<int> TN_IdPrioridadCaso { get; set; }
 
-		[Required(ErrorMessage = "La prioridad del caso es obligatoria")]
-		public Nullable<int> TN_IdPrioridadCaso { get; set; }
-
-		[Required(ErrorMessage = "El estado del caso es obligatorio")]
+		[Required(ErrorMessage = "El estado es obligatorio")]
 		public Nullable<int> TN_IdEstadoCaso { get; set; }
 
-		[Required(ErrorMessage = "El usuario es obligatorio")]
+		[Required(ErrorMessage = "El empleado es obligatorio")]
 		public Nullable<int> TN_IdUsuario { get; set; }
         public Nullable<System.DateTime> TD_FechaCreacion { get; set; }
         public Nullable<System.DateTime> TD_FechaCierre { get; set; }
+        public decimal TN_CostoTotal { get; set; }
+
+		[Required(ErrorMessage = "El tipo de caso es obligatorio")]
+		public string TN_TipoCaso { get; set; }
     
         public virtual TBL_Cliente TBL_Cliente { get; set; }
         public virtual TBL_DescripcionCaso TBL_DescripcionCaso { get; set; }
@@ -47,5 +56,9 @@ namespace Soporte_averias.Models
         public virtual TBL_PrioridadCaso TBL_PrioridadCaso { get; set; }
         public virtual TBL_Producto TBL_Producto { get; set; }
         public virtual TBL_Usuario TBL_Usuario { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_DetalleProductoCaso> TBL_DetalleProductoCaso { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_Comentario> TBL_Comentario { get; set; }
     }
 }

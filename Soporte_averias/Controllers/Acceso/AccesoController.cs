@@ -124,19 +124,20 @@ namespace Soporte_averias.Controllers.Acceso
 
 					//validacion de rol administrador
 					bool isValid = context.TBL_Usuario.Any(x => x.TC_Correo == objUsuario.TC_Correo &&
-					x.TC_Clave == objUsuario.TC_Clave && x.TN_IdRol == 1);
+					x.TC_Clave == objUsuario.TC_Clave && x.TN_IdRol == (int)Rol.Administrador);
 
 					if (isValid)
 					{
 						FormsAuthentication.SetAuthCookie(objUsuario.TC_Correo, false);
 
 						Session["usuario"] = objUsuario;
+						Session["UsuarioId"] = objUsuario.TN_IdUsuario;
 						return RedirectToAction("Index", "Home");
 					}
 
-
+					//validacion de rol empleado
 					bool isValidEmpleado = context.TBL_Usuario.Any(x => x.TC_Correo == objUsuario.TC_Correo &&
-					x.TC_Clave == objUsuario.TC_Clave && x.TN_IdRol == 2);
+					x.TC_Clave == objUsuario.TC_Clave && x.TN_IdRol == (int) Rol.Empleado);
 
 
 					if (isValidEmpleado)
@@ -147,6 +148,19 @@ namespace Soporte_averias.Controllers.Acceso
 
 						return RedirectToAction("Index", "Home_Empleado");
 					}
+
+					//validacion de rol tecnico
+
+					bool isValidTecnico = context.TBL_Usuario.Any(x => x.TC_Correo == objUsuario.TC_Correo && x.TC_Clave == objUsuario.TC_Clave && x.TN_IdRol == (int)Rol.Tecnico);
+
+					if (isValidTecnico) {
+						FormsAuthentication.SetAuthCookie(objUsuario.TC_Correo, false);
+						Session["usuario"] = objUsuario;
+						Session["TecnicoId"] = objUsuario.TN_IdUsuario;
+						return RedirectToAction("Index", "Home_Tecnico");
+					}
+
+
 					ViewData["mensaje"] = "Usuario o contraseña incorrectos";
 
 					return View();

@@ -14,7 +14,7 @@ namespace Soporte_averias.Models
 	using System.ComponentModel.DataAnnotations;
 
 	public partial class TBL_Rol
-	{
+    {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public TBL_Rol()
         {
@@ -23,8 +23,8 @@ namespace Soporte_averias.Models
     
         public int TN_IdRol { get; set; }
 
-		[Required(ErrorMessage = "El nombre es obligatorio")]
-		public string TC_Nombre { get; set; }
+        [Required(ErrorMessage ="El nombre es obligatorio")]
+        public string TC_Nombre { get; set; }
 
 		[Required(ErrorMessage = "La descripción es obligatoria")]
 		public string TC_Descripcion { get; set; }

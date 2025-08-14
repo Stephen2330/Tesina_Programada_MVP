@@ -36,6 +36,8 @@ namespace Soporte_averias.Models
         public virtual DbSet<TBL_Producto> TBL_Producto { get; set; }
         public virtual DbSet<TBL_Rol> TBL_Rol { get; set; }
         public virtual DbSet<TBL_Usuario> TBL_Usuario { get; set; }
+        public virtual DbSet<TBL_DetalleProductoCaso> TBL_DetalleProductoCaso { get; set; }
+        public virtual DbSet<TBL_Comentario> TBL_Comentario { get; set; }
     
         public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
         {
@@ -91,8 +93,6 @@ namespace Soporte_averias.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_dropdiagram", diagramnameParameter, owner_idParameter);
         }
-    
-
     
 
         public virtual int sp_RegistrarUsuario(Nullable<int> cedula, string nombre, string apellido1, string apellido2, Nullable<int> telefono, string correo, string clave, ObjectParameter registrado, ObjectParameter mensaje)

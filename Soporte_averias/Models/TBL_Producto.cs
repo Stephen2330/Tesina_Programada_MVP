@@ -19,23 +19,28 @@ namespace Soporte_averias.Models
         public TBL_Producto()
         {
             this.TBL_Caso = new HashSet<TBL_Caso>();
+            this.TBL_DetalleProductoCaso = new HashSet<TBL_DetalleProductoCaso>();
         }
-    
+
         public int TN_IdProducto { get; set; }
 
-		[Required(ErrorMessage = "El nombre es obligatorio")]
-		public string TC_Nombre { get; set; }
+
+        [Required(ErrorMessage = "El nombre es obligatorio")]
+        public string TC_Nombre { get; set; }
 
 		[Required(ErrorMessage = "La descripción es obligatoria")]
+
 		public string TC_Descripcion { get; set; }
 
 		[Required(ErrorMessage = "La cantidad es obligatoria")]
 		public Nullable<int> TN_Cantidad_Inventario { get; set; }
 
-		[Required(ErrorMessage = "El precio es obligatorio")]
+		[Required(ErrorMessage = "El precio unitario es obligatorio")]
 		public Nullable<decimal> TN_Precio_Unitario { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_Caso> TBL_Caso { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_DetalleProductoCaso> TBL_DetalleProductoCaso { get; set; }
     }
 }

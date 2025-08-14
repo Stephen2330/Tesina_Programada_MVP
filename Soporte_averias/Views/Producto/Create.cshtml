@@ -40,7 +40,7 @@
 			<i class="fa-solid fa-box-archive"></i>
 			@Html.LabelFor(model => model.TN_Cantidad_Inventario, "Cantidad en inventario", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 			<div class="col-md-10">
-				@Html.EditorFor(model => model.TN_Cantidad_Inventario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Escribe precio" } })
+				@Html.EditorFor(model => model.TN_Cantidad_Inventario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Escribe cantidad" } })
 				@Html.ValidationMessageFor(model => model.TN_Cantidad_Inventario, "", new { @class = "text-danger" })
 			</div>
 		</div>

@@ -97,11 +97,15 @@ namespace Soporte_averias.Controllers
 			{
 				return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 			}
+
 			TBL_Producto tBL_Producto = db.TBL_Producto.Find(id);
+
 			if (tBL_Producto == null)
 			{
 				return HttpNotFound();
 			}
+
+
 			return View(tBL_Producto);
 		}
 
@@ -110,12 +114,18 @@ namespace Soporte_averias.Controllers
 		[ValidateAntiForgeryToken]
 		public ActionResult Edit([Bind(Include = "TN_IdProducto,TC_Nombre,TC_Descripcion,TN_Cantidad_Inventario,TN_Precio_Unitario")] TBL_Producto tBL_Producto)
 		{
+			if (tBL_Producto.TN_Precio_Unitario == 0)
+			{
+				ModelState.AddModelError(nameof(tBL_Producto.TN_Precio_Unitario), "El precio unitario no puede ser 0.");
+			}
+
 			if (ModelState.IsValid)
 			{
 				db.Entry(tBL_Producto).State = EntityState.Modified;
 				db.SaveChanges();
 				return RedirectToAction("Index");
 			}
+
 			return View(tBL_Producto);
 		}
 

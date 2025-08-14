@@ -58,6 +58,16 @@
 
 					Descripción
 				</th>
+				<th>
+					<i class="fa-solid fa-phone"></i>
+
+					Teléfono
+				</th>
+				<th>
+					<i class="fa-solid fa-envelope"></i>
+
+					Correo
+				</th>
 				<th colspan="2">
 					<i class="fa fa-cogs"></i>
 
@@ -74,6 +84,12 @@
 						</td>
 						<td>
 							@Html.DisplayFor(modelItem => item.TC_Descripcion)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.TN_Telefono)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.TC_Correo)
 						</td>
 						<td>
 							<div class="btn-group">

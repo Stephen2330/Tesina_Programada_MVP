@@ -1,127 +1,264 @@
-﻿@model Soporte_averias.Models.TBL_Caso
+﻿@model Soporte_averias.Models.CasoCompletoViewModel
 
 @{
-	ViewBag.Title = "Editando caso";
+	ViewBag.Title = "Editar caso";
 	Layout = "~/Views/Shared/_Layout.cshtml";
-	ViewBag.CurrentFilter = ViewBag.CurrentFilter ?? "";
 }
 
 <h2 class="barlow-regular barlow-semibold">@ViewBag.Title</h2>
 
-@using (Html.BeginForm())
+@using (Html.BeginForm("Edit", "Caso", FormMethod.Post))
 {
 	@Html.AntiForgeryToken()
+	@Html.HiddenFor(m => m.TN_IdCaso) <!-- Asegura que el ID del caso esté incluido -->
 
 	<div class="custom-card">
-		<h5 class="custom-card-header">
-			Caso
-		</h5>
+		<h5 class="custom-card-header">Caso</h5>
 		<div class="card-body">
 			<hr />
 			@Html.ValidationSummary(true, "", new { @class = "text-danger" })
-			@Html.HiddenFor(model => model.TN_IdCaso)
 
+			<!-- Usuario -->
+			<div class="form-group">
+				<i class="fa-solid fa-user-tie"></i>
+				@Html.LabelFor(m => m.TN_IdUsuario, "Empleado asignado", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				<div class="col-md-10">
+					@Html.DropDownListFor(m => m.TN_IdUsuario, Model.Usuarios, "Seleccione un usuario", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdUsuario, "", new { @class = "text-danger" })
+				</div>
+			</div>
 
-
+			<!-- Municipalidad -->
 			<div class="form-group">
 				<i class="fa-solid fa-city"></i>
-
-				@Html.LabelFor(model => model.TN_IdMunicipalidad, "Municipalidad", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				@Html.LabelFor(m => m.TN_IdMunicipalidad, "Municipalidad", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 				<div class="col-md-10">
-					@Html.DropDownList("TN_IdMunicipalidad", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">Nota: es importante seleccionar una municipalidad diferente al de 'Seleccione municipalidad' </span>
-
-					@Html.ValidationMessageFor(model => model.TN_IdMunicipalidad, "", new { @class = "text-danger" })
+					@Html.DropDownListFor(m => m.TN_IdMunicipalidad, Model.Municipalidades, "Seleccione una municipalidad", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdMunicipalidad, "", new { @class = "text-danger" })
 				</div>
 			</div>
 
-			<div class="form-group">
-				<i class="fa-solid fa-user"></i>
-				@Html.LabelFor(model => model.TN_IdUsuario, "Empleado asignado", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
-				<div class="col-md-10">
-					@Html.DropDownList("TN_IdUsuario", ViewBag.TN_IdUsuarioList as SelectList, htmlAttributes: new { @class = "form-control", @required = "required" })
-
-					<span class="text-danger">Nota: es importante seleccionar un usuario diferente al de 'Seleccione usuario' </span>
-					@Html.ValidationMessageFor(model => model.TN_IdUsuario, "", new { @class = "text-danger" })
-				</div>
-			</div>
-
-
+			<!-- Cliente -->
 			<div class="form-group">
 				<i class="fa-solid fa-circle-user"></i>
-
-				@Html.LabelFor(model => model.TN_IdCliente, "Cliente", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				@Html.LabelFor(m => m.TN_IdCliente, "Cliente", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 				<div class="col-md-10">
-					@Html.DropDownList("TN_IdCliente", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">Nota: es importante seleccionar un cliente diferente al de 'Seleccione cliente' </span>
-					@Html.ValidationMessageFor(model => model.TN_IdCliente, "", new { @class = "text-danger" })
+					@Html.DropDownListFor(m => m.TN_IdCliente, Model.Clientes, "Seleccione un cliente", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdCliente, "", new { @class = "text-danger" })
 				</div>
 			</div>
-			<div class="form-group">
-				<i class="fa-solid fa-boxes-stacked"></i>
 
-				@Html.LabelFor(model => model.TN_IdProducto, "Producto", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
-				<div class="col-md-10">
-					@Html.DropDownList("TN_IdProducto", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">Nota: es importante seleccionar un producto diferente al de 'Seleccione producto' </span>
-					@Html.ValidationMessageFor(model => model.TN_IdProducto, "", new { @class = "text-danger" })
-				</div>
-			</div>
+			<!-- Descripción del Caso -->
 			<div class="form-group">
 				<i class="fa-solid fa-note-sticky"></i>
-
-				@Html.LabelFor(model => model.TN_IdDescripcionCaso, "Descripción de caso", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				@Html.LabelFor(m => m.TN_IdDescripcionCaso, "Descripción", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 				<div class="col-md-10">
-					@Html.DropDownList("TN_IdDescripcionCaso", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">Nota: es importante seleccionar una descripción diferente al de 'Seleccione descripción' </span>
-
-					@Html.ValidationMessageFor(model => model.TN_IdDescripcionCaso, "", new { @class = "text-danger" })
+					@Html.DropDownListFor(m => m.TN_IdDescripcionCaso, Model.Descripciones, "Seleccione una descripción", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdDescripcionCaso, "", new { @class = "text-danger" })
 				</div>
 			</div>
+
+			<!-- Prioridad del Caso -->
 			<div class="form-group">
 				<i class="fa-solid fa-bell"></i>
-
-				@Html.LabelFor(model => model.TN_IdPrioridadCaso, "Prioridad de caso", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				@Html.LabelFor(m => m.TN_IdPrioridadCaso, "Prioridad", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 				<div class="col-md-10">
-					@Html.DropDownList("TN_IdPrioridadCaso", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">
-						Nota: es importante seleccionar una prioridad diferente al de 'Seleccione prioridad'
-					</span>
-					@Html.ValidationMessageFor(model => model.TN_IdPrioridadCaso, "", new { @class = "text-danger" })
+					@Html.DropDownListFor(m => m.TN_IdPrioridadCaso, Model.Prioridades, "Seleccione una prioridad", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdPrioridadCaso, "", new { @class = "text-danger" })
 				</div>
 			</div>
+
+			<!-- Estado del Caso -->
 			<div class="form-group">
 				<i class="fa-solid fa-bars-progress"></i>
-
-				@Html.LabelFor(model => model.TN_IdEstadoCaso, "Estado del caso", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				@Html.LabelFor(m => m.TN_IdEstadoCaso, "Estado", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
 				<div class="col-md-10">
-					@Html.DropDownList("TN_IdEstadoCaso", null, htmlAttributes: new { @class = "form-control", @required = "required" })
-					<span class="text-danger">Nota: es importante seleccionar un estado diferente al de 'Seleccione estado' </span>
-					@Html.ValidationMessageFor(model => model.TN_IdEstadoCaso, "", new { @class = "text-danger" })
+					@Html.DropDownListFor(m => m.TN_IdEstadoCaso, Model.Estados, "Seleccione un estado", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_IdEstadoCaso, "", new { @class = "text-danger" })
 				</div>
 			</div>
 
+			<!-- Tipo de Caso -->
+			<div class="form-group">
+				<i class="fa-solid fa-layer-group"></i>
+				@Html.LabelFor(m => m.TN_TipoCaso, "Tipo", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				<div class="col-md-10">
+					@Html.DropDownListFor(m => m.TN_TipoCaso, new SelectList(new[] { "Instalación", "Cambio", "Revisión", "Mantenimiento" }, Model.TN_TipoCaso), "Seleccione un tipo de caso", new { @class = "form-control" })
+					@Html.ValidationMessageFor(m => m.TN_TipoCaso, "", new { @class = "text-danger" })
+				</div>
+			</div>
+
+			<!-- Productos -->
+			<h5>Editar productos</h5>
+			<table class="table table-bordered table-dark">
+				<thead>
+					<tr>
+						<th><i class="fa-solid fa-box"></i> Producto</th>
+						<th><i class="fa-solid fa-money-bill-wave"></i> Precio unitario</th>
+						<th><i class="fa-solid fa-list-ol"></i> Cantidad</th>
+						<th><i class="fa-solid fa-money-bill"></i> Monto total por producto</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (int i = 0; i < Model.ProductosSeleccionados.Count; i++)
+					{
+						<tr id="product-row-@i" data-index="@i">
+							<td>
+								@Html.DropDownListFor(
+									m => m.ProductosSeleccionados[i].IdProducto,
+									new SelectList(
+										Model.ProductosDisponibles,
+										"Value",
+										"Text",
+										Model.ProductosSeleccionados[i].IdProducto // Valor actualmente seleccionado
+									),
+									new { @class = "form-control product-select", data_index = i }
+								)
+
+								@Html.ValidationMessageFor(m => m.ProductosSeleccionados[i].IdProducto, "", new { @class = "text-danger" })
+
+							</td>
+
+
+							<td>
+								₡<span class="price" id="price_@i">@Model.ProductosSeleccionados[i].PrecioUnitario.ToString("F2")</span>
+							</td>
+							<td>
+								@Html.TextBoxFor(
+									m => m.ProductosSeleccionados[i].Cantidad,
+									new
+										 {
+											 @class = "form-control quantity-input",
+										@required = true,
+										@placeholder = "Escriba cantidad",
+											 type = "number",
+											 min = 1,
+											 data_index = i
+										 }
+								)
+							</td>
+							<td>
+								₡<span class="total" id="total_@i">@((Model.ProductosSeleccionados[i].Cantidad * Model.ProductosSeleccionados[i].PrecioUnitario).ToString("F2"))</span>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
 
 			<div class="form-group">
-				<div class="col-md-offset-2 col-md-10">
-					<button type="submit" class="btn btn-secondary btn_edit">
-						<i class="fa fa-refresh" aria-hidden="true"></i>
-					</button>
+				<button type="button" id="addProductRow" class="btn btn-secondary btn_add">
+					<i class="fa fa-plus"></i>
+				</button>
+			</div>
+
+			<!-- Monto de Mano de Obra -->
+			<div class="form-group">
+				<i class="fa-solid fa-hand-holding-dollar"></i>
+
+				@Html.LabelFor(m => m.MontoManoObra, "Monto mano de obra", htmlAttributes: new { @class = "control-label col-md-2 titulo_detalles" })
+				<div class="col-md-10">
+					@Html.TextBoxFor(m => m.MontoManoObra, new
+	{
+	@class = "form-control",
+	@placeholder = "Escriba monto de mano de obra",
+	type = "text",
+	step = "0.01",
+	value = Model.MontoManoObra > 0 ? Model.MontoManoObra.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) : "0.00"
+	})
+
+
+					@Html.ValidationMessageFor(m => m.MontoManoObra, "", new { @class = "text-danger" })
 				</div>
 			</div>
+
+			<div class="form-group">
+				<label for="service-total">
+					<i class="fa-solid fa-wallet"></i>
+					Monto total del servicio:
+				</label>
+				₡<span id="service-total">0.00</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- Botones de acción -->
+	<div class="form-group">
+		<div class="col-md-offset-2 col-md-10">
+			<button type="submit" class="btn btn-secondary btn_edit">
+				<i class="fa-solid fa-refresh" aria-hidden="true"></i>
+			</button>
+			<br />
+			<a href="@Url.Action("Index", "Caso")" class="btn btn-secondary btn_back">
+				<i class="fa fa-undo"></i>
+			</a>
 		</div>
 	</div>
 }
 
+<script>
+    $(document).ready(function () {
+        // Obtiene los precios de los productos desde ViewBag
+        const productPrices = @Html.Raw(Json.Encode(ViewBag.ProductPrices));
 
+        // Función para validar y formatear valores decimales
+        function validateAndFormatDecimal(input) {
+            let value = input.val().trim().replace(",", "."); // Reemplaza comas por puntos
+            if (!/^\d*\.?\d*$/.test(value)) { // Valida que sea un número decimal válido
+                alert("Por favor, ingrese un número válido."); // Mensaje de error
+                input.val("0.00"); // Valor por defecto si es inválido
+            } else {
+                input.val(value); // Actualiza el valor sin formatear hasta el blur
+            }
+        }
 
-<div>
-	<a class="btn_back btn btn-secondary btn-separator" href="@Url.Action("Index", "Caso")">
-		<i class="fa fa-undo" aria-hidden="true"></i>
+        // Evento input para actualizar en tiempo real mientras se escribe
+        $("#MontoManoObra").on("input", function () {
+            validateAndFormatDecimal($(this)); // Valida mientras se escribe
+            updateServiceTotal(); // Actualiza el total del servicio en tiempo real
+        });
 
+        // Evento blur para formatear definitivamente al perder el foco
+        $("#MontoManoObra").on("blur", function () {
+            let input = $(this);
+            input.val(parseFloat(input.val()).toFixed(2)); // Formatea a dos decimales al salir del campo
+        });
 
-	</a>
-</div>
-@section Scripts {
-	@Scripts.Render("~/bundles/jqueryval")
-}
+        // Función para actualizar los valores de una fila específica
+        function updateRow(index) {
+            const productId = $(`#ProductosSeleccionados_${index}__IdProducto`).val(); // ID del producto
+            const price = productPrices[productId] ? parseFloat(productPrices[productId]) : 0; // Precio del producto
+            const quantity = parseFloat($(`#ProductosSeleccionados_${index}__Cantidad`).val().replace(",", ".")) || 0; // Cantidad
+            const total = price * quantity; // Total por producto
+
+            $(`#price_${index}`).text(price.toFixed(2)); // Actualiza el precio
+            $(`#total_${index}`).text(total.toFixed(2)); // Actualiza el total
+            updateServiceTotal(); // Actualiza el total del servicio
+        }
+
+        // Función para actualizar el monto total del servicio
+        function updateServiceTotal() {
+            let totalService = 0;
+
+            // Suma los totales de cada producto
+            $(".total").each(function () {
+                totalService += parseFloat($(this).text()) || 0;
+            });
+
+            // Suma el costo de la mano de obra
+            const laborCost = parseFloat($("#MontoManoObra").val().replace(",", ".")) || 0; // Valor predeterminado si está vacío
+            totalService += laborCost;
+
+            // Actualiza el valor total del servicio
+            $("#service-total").text(totalService.toFixed(2));
+        }
+
+        // Eventos para actualizar las filas al cambiar cantidad o producto
+        $(".product-select, .quantity-input").on("change input", function () {
+            const index = $(this).closest("tr").data("index");
+            updateRow(index);
+        });
+
+        // Inicializa el total del servicio al cargar la página
+        updateServiceTotal();
+    });
+</script>

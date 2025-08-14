@@ -6,6 +6,8 @@
 }
 
 
+
+
 /* Estilo para el input */
 input[type="date"] {
     color: white; /* Cambia el color del texto */
@@ -148,6 +150,26 @@ margin-right: 12px;
     font-weight: bold;
     text-decoration: none;
     background-color: #005187;
+    color: white;
+    box-shadow: 3px 3px 3px #005187;
+    margin-bottom: 10px;
+}
+
+.btn_close {
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: #c40e11 !important;
+    color: white;
+    box-shadow: 3px 3px 3px #005187;
+    margin-bottom: 10px;
+}
+
+.btn_close:hover {
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: #f05d5f !important;
     color: white;
     box-shadow: 3px 3px 3px #005187;
     margin-bottom: 10px;

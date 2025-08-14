@@ -1,0 +1,197 @@
+﻿@model Soporte_averias.Models.CasoTecnicoViewModel
+
+@{
+	ViewBag.Title = "Detalles del caso";
+	Layout = "~/Views/Shared/_Layout_Tecnico.cshtml";
+}
+
+<h2 class="barlow-regular barlow-semibold">@ViewBag.Title</h2>
+
+
+
+<div class="custom-card">
+	<h5 class="custom-card-header">Caso</h5>
+	<div class="card-body">
+		<!-- Información general -->
+		<dl class="dl-horizontal titulo_dl">
+			<dt><i class="fa-solid fa-calendar-days"></i> Fecha de creación</dt>
+			<dd>@Model.TD_FechaCreacion.ToString("g")</dd>
+
+			<dt><i class="fa-solid fa-city"></i> Municipalidad</dt>
+			<dd>@Model.MunicipalidadNombre</dd>
+
+			<dt><i class="fa-solid fa-circle-user"></i> Cliente</dt>
+			<dd>@Model.ClienteNombre (@Model.ClienteCorreo)</dd>
+
+			<dt><i class="fa-solid fa-note-sticky"></i> Descripción del caso</dt>
+			<dd>@Model.DescripcionCaso</dd>
+
+			<dt><i class="fa-solid fa-bell"></i> Prioridad</dt>
+			<dd>@Model.PrioridadNombre</dd>
+
+			<dt><i class="fa-solid fa-bars-progress"></i> Estado</dt>
+			<dd>@Model.EstadoCaso</dd>
+
+			<dt><i class="fa-solid fa-user"></i> Empleado asignado</dt>
+			<dd>@Model.UsuarioNombre @Model.UsuarioApellido</dd>
+
+			<dt><i class="fa-solid fa-calendar-days"></i> Fecha de cierre</dt>
+			<dd>
+				@if (Model.TD_FechaCierre.HasValue)
+				{
+					@Model.TD_FechaCierre.Value.ToString("g")
+				}
+				else
+				{
+					<span>Caso resolviéndose</span>
+				}
+			</dd>
+
+			<dt><i class="fa-solid fa-file-alt"></i> Tipo de caso</dt>
+			<dd>@Model.TN_TipoCaso</dd>
+		</dl>
+
+		<hr />
+
+		<!-- Detalles de productos -->
+		@if (Model.ProductosSeleccionados.Any())
+		{
+			<table class="table table-bordered">
+				<thead>
+					<tr>
+						<th><i class="fa-solid fa-box"></i> Producto</th>
+						<th><i class="fa-solid fa-list-ol"></i> Cantidad</th>
+						<th><i class="fa-solid fa-money-bill-wave"></i> Precio unitario</th>
+						<th><i class="fa-solid fa-money-bill"></i> Monto total</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var producto in Model.ProductosSeleccionados)
+					{
+						<tr>
+							<td>@producto.NombreProducto</td>
+							<td>@producto.Cantidad</td>
+							<td>@producto.PrecioUnitario.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</td>
+							<td>@((producto.Cantidad * producto.PrecioUnitario).ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR")))</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		}
+		else
+		{
+			<span>Sin productos asignados</span>
+		}
+
+		<hr />
+
+		<!-- Costos -->
+		<dl class="dl-horizontal titulo_dl">
+			<dt><i class="fa-solid fa-box"></i> Total por productos</dt>
+			<dd>@Model.ProductosSeleccionados.Sum(p => p.Cantidad * p.PrecioUnitario).ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</dd>
+
+			<dt><i class="fa-solid fa-hand-holding-dollar"></i> Costo de mano de obra</dt>
+			<dd>@Model.MontoManoObra.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</dd>
+
+			<dt><i class="fa-solid fa-money-check-dollar"></i> Total del servicio</dt>
+			<dd>
+				@(
+                    (Model.ProductosSeleccionados.Sum(p => p.Cantidad * p.PrecioUnitario) + Model.MontoManoObra)
+                    .ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))
+                )
+			</dd>
+		</dl>
+	</div>
+
+	<!-- Comentarios existentes -->
+	<div class="custom-card">
+		<h5 class="custom-card-header">Comentarios</h5>
+		<div class="card-body">
+			@if (Model.Comentarios != null && Model.Comentarios.Any())
+			{
+
+
+
+				<ul class="list-group">
+					@foreach (var comentario in Model.Comentarios)
+					{
+
+
+						<li class="list-group-item">
+							<div>
+								<strong>@comentario.Usuario @comentario.UsuarioApellido:</strong> @comentario.Comentario
+								<br />
+								<small class="text-muted">(@comentario.Fecha.ToString("g"))</small>
+							</div>
+
+							@if (Session["TecnicoId"] != null && comentario.UsuarioId == (int)Session["TecnicoId"]) // Verifica si el comentario pertenece al técnico actual
+							{
+								<button class="btn btn-sm btn-secondary btn_edit" onclick="toggleEditForm(@comentario.ComentarioId)">
+									<i class="fa-solid fa-pen-to-square"></i>
+
+								</button>
+
+								<!-- Formulario de edición -->
+								<div id="editForm-@comentario.ComentarioId" style="display: none; margin-top: 10px;">
+									@using (Html.BeginForm("EditarComentario", "Caso_Tecnico", FormMethod.Post))
+									{
+										@Html.Hidden("id", Model.TN_IdCaso) <!-- ID del caso -->
+										@Html.Hidden("comentarioId", comentario.ComentarioId) <!-- ID del comentario -->
+										<div class="form-group">
+											<textarea name="nuevoComentario" class="form-control" style=" resize: none;width: 100%; height: 150px;" required placeholder="Escriba comentario">@comentario.Comentario</textarea>
+										</div>
+										<div class="btn-group" role="group">
+											<button type="submit" class="btn btn-sm btn-secondary btn-separator btn_edit">
+												<i class="fa-solid fa-refresh"></i>
+											</button>
+											<button type="button" class="btn btn-sm btn-secondary btn_close" onclick="toggleEditForm(@comentario.ComentarioId)">
+												<i class="fa-solid fa-undo" ></i>
+											</button>
+										</div>
+										
+									}
+								</div>
+							}
+
+
+						</li>
+					}
+				</ul>
+			}
+			else
+			{
+				<p>No hay comentarios para este caso.</p>
+			}
+		</div>
+
+	</div>
+
+	<!-- Agregar nuevo comentario -->
+	<div class="custom-card">
+		<div class="card-body">
+			@using (Html.BeginForm("AgregarComentario", "Caso_Tecnico", FormMethod.Post))
+			{
+				@Html.Hidden("id", Model.TN_IdCaso) <!-- Enviar el ID del caso -->
+				<div class="form-group">
+					<h5>Agregar comentario</h5>
+					<textarea name="comentario" id="comentario" class="form-control" style="resize: none;width: 100%; height: 150px;" required placeholder="Escriba comentario"></textarea>
+				</div>
+				<button type="submit" class="btn btn-secondary btn_add">
+					<i class="fa-solid fa-plus"></i>
+				</button>
+			}
+		</div>
+	</div>
+</div>
+
+<a class="btn btn-secondary btn_back" href="@Url.Action("Index", "Caso_Tecnico")">
+	<i class="fa-solid fa-undo" aria-hidden="true"></i>
+</a>
+
+
+<script>
+	function toggleEditForm(id) {
+		const form = document.getElementById(`editForm-${id}`);
+		form.style.display = form.style.display === "none" ? "block" : "none";
+	}
+</script>

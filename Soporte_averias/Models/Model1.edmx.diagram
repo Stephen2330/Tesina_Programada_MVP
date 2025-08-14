@@ -22,6 +22,12 @@
         <AssociationConnector Association="SOPORTEModel.FK_TBL_Caso_TBL_Producto" ManuallyRouted="false" />
         <AssociationConnector Association="SOPORTEModel.FK_TBL_Caso_TBL_Usuario" ManuallyRouted="false" />
         <AssociationConnector Association="SOPORTEModel.FK_TBL_Usuario_TBL_Rol" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SOPORTEModel.TBL_DetalleProductoCaso" Width="1.5" PointX="7.5" PointY="11.125" />
+        <AssociationConnector Association="SOPORTEModel.FK_DetalleCaso_Caso" />
+        <AssociationConnector Association="SOPORTEModel.FK_DetalleCaso_Producto" />
+        <EntityTypeShape EntityType="SOPORTEModel.TBL_Comentario" Width="1.5" PointX="7.5" PointY="2.375" />
+        <AssociationConnector Association="SOPORTEModel.FK__TBL_Comen__TN_Id__09746778" />
+        <AssociationConnector Association="SOPORTEModel.FK__TBL_Comen__TN_Id__0A688BB1" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

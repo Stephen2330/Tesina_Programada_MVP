@@ -15,6 +15,7 @@ using OfficeOpenXml;
 using Soporte_averias.Permissions;
 using System.Security.Cryptography;
 using System.Text;
+using System.Diagnostics;
 
 namespace Soporte_averias.Controllers
 {
@@ -71,28 +72,44 @@ namespace Soporte_averias.Controllers
 			roles.Insert(0, new TBL_Rol { TN_IdRol = 0, TC_Nombre = "Seleccione rol" });
 
 			ViewBag.TN_IdRol = new SelectList(roles, "TN_IdRol", "TC_Nombre");
+
+
 			return View();
 		}
 
-		// POST: Usuario/Create
+
+		//POST CREATE
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Create([Bind(Include = "TN_IdUsuario,TN_IdRol,TN_Cedula,TC_Nombre,TC_PrimerApellido,TC_SegundoApellido,TC_Correo,TN_Telefono,TC_Clave")] TBL_Usuario tBL_Usuario)
 		{
+			Debug.WriteLine($"Valor de TN_IdRol: {tBL_Usuario.TN_IdRol}");
+
+
+			if (tBL_Usuario.TN_IdRol <= 0)
+			{
+				ModelState.AddModelError("TN_IdRol", "Debe seleccionar un rol válido.");
+			}
+
 			if (ModelState.IsValid)
 			{
 				tBL_Usuario.TC_Clave = ConvertirSha256(tBL_Usuario.TC_Clave);
-
-
 
 				db.TBL_Usuario.Add(tBL_Usuario);
 				db.SaveChanges();
 				return RedirectToAction("Index");
 			}
 
+			// Reconstruir la lista de roles con la opción "Seleccione rol"
 			var roles = db.TBL_Rol.OrderBy(r => r.TC_Nombre).ToList();
+			roles.Insert(0, new TBL_Rol { TN_IdRol = 0, TC_Nombre = "Seleccione rol" });
+			ViewBag.TN_IdRol = new SelectList(roles, "TN_IdRol", "TC_Nombre", tBL_Usuario.TN_IdRol);
+
 			return View(tBL_Usuario);
 		}
+
+
+
 		// GET: Usuario/Edit/5
 		public ActionResult Edit(int? id)
 		{
@@ -114,42 +131,47 @@ namespace Soporte_averias.Controllers
 			return View(tBL_Usuario);
 		}
 
-		// POST: Usuario/Edit/5
-		// To protect from overposting attacks, enable the specific properties you want to bind to, for 
-		// more details see https://go.microsoft.com/fwlink/?LinkId=317598.
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Edit([Bind(Include = "TN_IdUsuario,TN_IdRol,TN_Cedula,TC_Nombre,TC_PrimerApellido,TC_SegundoApellido,TC_Correo,TN_Telefono, TC_Clave")] TBL_Usuario tBL_Usuario)
 		{
+			if (tBL_Usuario.TN_IdRol <= 0)
+			{
+				ModelState.AddModelError("TN_IdRol", "Debe seleccionar un rol válido.");
+			}
+
 			if (ModelState.IsValid)
 			{
-				// Encontrar el usuario en la base de datos
 				var usuarioExistente = db.TBL_Usuario.Find(tBL_Usuario.TN_IdUsuario);
 
 				if (usuarioExistente != null)
 				{
-					// Si la contraseña ha cambiado, encriptarla
 					if (!string.IsNullOrEmpty(tBL_Usuario.TC_Clave) && tBL_Usuario.TC_Clave != usuarioExistente.TC_Clave)
 					{
 						tBL_Usuario.TC_Clave = ConvertirSha256(tBL_Usuario.TC_Clave);
 					}
 					else
 					{
-						// Mantener la contraseña actual si no se ha modificado
 						tBL_Usuario.TC_Clave = usuarioExistente.TC_Clave;
 					}
 
-					// Actualizar los campos que no son la contraseña
 					db.Entry(usuarioExistente).CurrentValues.SetValues(tBL_Usuario);
 					db.SaveChanges();
 				}
 
 				return RedirectToAction("Index");
 			}
-			ViewBag.TN_IdRol = new SelectList(db.TBL_Rol, "TN_IdRol", "TC_Nombre", tBL_Usuario.TN_IdRol);
+
+			// Volver a cargar los roles con la opción "Seleccione rol"
+			var roles = db.TBL_Rol.OrderBy(r => r.TC_Nombre).ToList();
+			roles.Insert(0, new TBL_Rol { TN_IdRol = 0, TC_Nombre = "Seleccione rol" });
+			ViewBag.Roles = new SelectList(roles, "TN_IdRol", "TC_Nombre", tBL_Usuario.TN_IdRol);
 
 			return View(tBL_Usuario);
 		}
+
+
+
 
 		public ActionResult ExportToPdf(string searchText, int? page)
 		{

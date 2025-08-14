@@ -4,6 +4,8 @@
     <EntitySetMapping Name="TBL_Caso">
       <EntityTypeMapping TypeName="SOPORTEModel.TBL_Caso">
         <MappingFragment StoreEntitySet="TBL_Caso">
+          <ScalarProperty Name="TN_TipoCaso" ColumnName="TN_TipoCaso" />
+          <ScalarProperty Name="TN_CostoTotal" ColumnName="TN_CostoTotal" />
           <ScalarProperty Name="TN_IdCaso" ColumnName="TN_IdCaso" />
           <ScalarProperty Name="TN_IdMunicipalidad" ColumnName="TN_IdMunicipalidad" />
           <ScalarProperty Name="TN_IdCliente" ColumnName="TN_IdCliente" />
@@ -20,6 +22,8 @@
     <EntitySetMapping Name="TBL_Cliente">
       <EntityTypeMapping TypeName="SOPORTEModel.TBL_Cliente">
         <MappingFragment StoreEntitySet="TBL_Cliente">
+          <ScalarProperty Name="TC_Correo" ColumnName="TC_Correo" />
+          <ScalarProperty Name="TN_Telefono" ColumnName="TN_Telefono" />
           <ScalarProperty Name="TN_IdCliente" ColumnName="TN_IdCliente" />
           <ScalarProperty Name="TC_Nombre" ColumnName="TC_Nombre" />
           <ScalarProperty Name="TC_Descripcion" ColumnName="TC_Descripcion" />
@@ -47,6 +51,8 @@
     <EntitySetMapping Name="TBL_Municipalidad">
       <EntityTypeMapping TypeName="SOPORTEModel.TBL_Municipalidad">
         <MappingFragment StoreEntitySet="TBL_Municipalidad">
+          <ScalarProperty Name="TC_Correo" ColumnName="TC_Correo" />
+          <ScalarProperty Name="TN_Telefono" ColumnName="TN_Telefono" />
           <ScalarProperty Name="TN_IdMunicipalidad" ColumnName="TN_IdMunicipalidad" />
           <ScalarProperty Name="TC_Nombre" ColumnName="TC_Nombre" />
           <ScalarProperty Name="TC_Descripcion" ColumnName="TC_Descripcion" />
@@ -123,5 +129,28 @@
     <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="SOPORTEModel.Store.sp_renamediagram" />
     <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="SOPORTEModel.Store.sp_upgraddiagrams" />
     <FunctionImportMapping FunctionImportName="sp_ValidarUsuario" FunctionName="SOPORTEModel.Store.sp_ValidarUsuario" />
+    <EntitySetMapping Name="TBL_DetalleProductoCaso">
+      <EntityTypeMapping TypeName="SOPORTEModel.TBL_DetalleProductoCaso">
+        <MappingFragment StoreEntitySet="TBL_DetalleProductoCaso">
+          <ScalarProperty Name="TN_MontoTotal" ColumnName="TN_MontoTotal" />
+          <ScalarProperty Name="TN_MontoManoObra" ColumnName="TN_MontoManoObra" />
+          <ScalarProperty Name="TN_Cantidad" ColumnName="TN_Cantidad" />
+          <ScalarProperty Name="TN_IdProducto" ColumnName="TN_IdProducto" />
+          <ScalarProperty Name="TN_IdCaso" ColumnName="TN_IdCaso" />
+          <ScalarProperty Name="TN_IdDetalleProductoCaso" ColumnName="TN_IdDetalleProductoCaso" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TBL_Comentario">
+      <EntityTypeMapping TypeName="SOPORTEModel.TBL_Comentario">
+        <MappingFragment StoreEntitySet="TBL_Comentario">
+          <ScalarProperty Name="TD_FechaComentario" ColumnName="TD_FechaComentario" />
+          <ScalarProperty Name="TC_Comentario" ColumnName="TC_Comentario" />
+          <ScalarProperty Name="TN_IdUsuario" ColumnName="TN_IdUsuario" />
+          <ScalarProperty Name="TN_IdCaso" ColumnName="TN_IdCaso" />
+          <ScalarProperty Name="TN_IdComentario" ColumnName="TN_IdComentario" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
   </EntityContainerMapping>
 </Mapping>

@@ -28,6 +28,12 @@ namespace Soporte_averias.Models
 
 		[Required(ErrorMessage = "La descripción es obligatoria")]
 		public string TC_Descripcion { get; set; }
+
+		[Required(ErrorMessage = "El teléfono es obligatorio")]
+		public Nullable<int> TN_Telefono { get; set; }
+
+		[Required(ErrorMessage = "El correo es obligatorio")]
+		public string TC_Correo { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_Caso> TBL_Caso { get; set; }

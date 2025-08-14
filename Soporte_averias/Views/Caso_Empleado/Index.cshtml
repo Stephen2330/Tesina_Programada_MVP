@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Soporte_averias.Models.TBL_Caso>
+﻿@model IEnumerable<Soporte_averias.Models.CasoCompletoViewModel>
 
 @{
 	ViewBag.Title = "Lista de casos";
@@ -6,14 +6,13 @@
 	ViewBag.CurrentFilter = ViewBag.CurrentFilter ?? "";
 }
 
-
 <h2 class="barlow-regular barlow-semibold">@ViewBag.Title</h2>
 <div class="container">
 	<div class="row">
 
 		<div class="col-lg-12">
 			<div class="form-group" style="float:right;">
-				@using (Html.BeginForm("Index", "Caso", FormMethod.Get))
+				@using (Html.BeginForm("Index", "Caso_Empleado", FormMethod.Get))
 				{
 					<div class="form-group roboto-black">
 						<div class="d-flex align-items-center">
@@ -22,178 +21,136 @@
 							<button type="submit" class="btn btn-secondary btn_search btn-separator">
 								<i class="fa-solid fa-search"></i>
 							</button>
-							<a href="@Url.Action("Index", "Caso")" class="btn btn-secondary btn_clean">
+							<a href="@Url.Action("Index", "Caso_Empleado")" class="btn btn-secondary btn_clean">
 								<i class="fa-solid fa-eraser"></i>
 							</a>
 						</div>
 					</div>
 				}
-
 			</div>
 		</div>
 	</div>
 </div>
 
-
-
 <br />
 
-<div class="table-responsive">
+<div class="table-responsive-md">
 	<div class="cuadro_tabla">
 		<table class="table table-striped letra_tabla table-bordered table-hover">
-			<tr class="titulo_encabezado_tabla table-dark">
-
-				<th>
-					<i class="fa-solid fa-calendar-days"></i>
-
-					Fecha creación de caso
-				</th>
-				<th>
-					<i class="fa-solid fa-user-tie"></i>
-					Empleado asignado
-				</th>
-				<th>
-					<i class="fa-solid fa-city"></i>
-					Municipalidad
-				</th>
-				<th>
-					<i class="fa-solid fa-circle-user"></i>
-					Cliente
-				</th>
-				<th>
-					<i class="fa-solid fa-boxes-stacked"></i>
-
-					Producto
-				</th>
-				<th>
-					<i class="fa-solid fa-note-sticky"></i>
-					Descripción de caso
-				</th>
-				<th>
-					<i class="fa-solid fa-bell"></i>
-					Prioridad de caso
-				</th>
-				<th>
-					<i class="fa-solid fa-bars-progress"></i>
-					Estado de caso
-				</th>
-
-				<th>
-					<i class="fa-solid fa-calendar-days"></i>
-					Fecha cierre de caso
-				</th>
-				<th colspan="2">
-					<i class="fa fa-cogs"></i>
-					Operaciones
-
-				</th>
-			</tr>
+			<thead>
+				<tr class="table-dark">
+					<th><i class="fa-solid fa-calendar-days"></i> Fecha creación</th>
+					<th><i class="fa-solid fa-user-tie"></i> Empleado asignado</th>
+					<th><i class="fa-solid fa-circle-user"></i> Cliente</th>
+					<th><i class="fa-solid fa-boxes-stacked"></i> Productos</th>
+					<th><i class="fa-solid fa-bell"></i> Prioridad</th>
+					<th><i class="fa-solid fa-bars-progress"></i> Estado</th>
+					<th><i class="fa-solid fa-calendar-days"></i> Fecha cierre</th>
+					<th>
+						<i class="fa-solid fa-wallet"></i>
+						Monto total por servicio
+					</th>
+					<th><i class="fa-solid fa-cogs"></i> Operaciones</th>
 
 
-			<tbody class="table-light table-striped">
+				</tr>
+			</thead>
+			<tbody>
 				@foreach (var item in Model)
 				{
 					<tr class="datos_tabla">
+						<!-- Fecha de creación -->
+						<td>@item.TD_FechaCreacion.ToString("g")</td>
 
+						<!-- Empleado asignado -->
 						<td>
-							@Html.DisplayFor(modelItem => item.TD_FechaCreacion)
+							@item.UsuarioNombre @item.UsuarioApellido
 						</td>
 
+						<!-- Cliente -->
 						<td>
-							@Html.DisplayFor(modelItem => item.TBL_Usuario.TC_Nombre) @Html.DisplayFor(modelItem => item.TBL_Usuario.TC_PrimerApellido)
+							@item.ClienteNombre <br />
+							<span style="font-size: 0.65em">
+								<i class="fa-solid fa-envelope"></i> @item.ClienteCorreo
+							</span>
 						</td>
 
-
+						<!-- Productos -->
 						<td>
-							@Html.DisplayFor(modelItem => item.TBL_Municipalidad.TC_Nombre)
-						</td>
-
-						<td>
-							@Html.DisplayFor(modelItem => item.TBL_Cliente.TC_Nombre)
-						</td>
-
-						<td>
-							@Html.DisplayFor(modelItem => item.TBL_Producto.TC_Nombre)
-						</td>
-
-						<td>
-							@Html.DisplayFor(modelItem => item.TBL_DescripcionCaso.TC_Descripcion)
-						</td>
-
-						<td>
-							@Html.DisplayFor(modelItem => item.TBL_PrioridadCaso.TC_Nombre)
-						</td>
-
-						<td>
-							@Html.DisplayFor(modelItem => item.TBL_EstadoCaso.TC_Nombre)
-						</td>
-
-
-						<td>
-							@{
-								if (item.TD_FechaCierre.HasValue)
-								{
-									@Html.DisplayFor(modelitem => item.TD_FechaCierre)
-								}
-								else
-								{
-									<span>Caso resolviéndose</span>
-								}
-
+							@if (item.ProductosSeleccionados != null && item.ProductosSeleccionados.Any())
+							{
+								<span>@item.ProductosSeleccionados.Count()</span>
+							}
+							else
+							{
+								<span>Sin productos</span>
 							}
 						</td>
 
+						<!-- Prioridad -->
+						<td>@item.PrioridadNombre</td>
 
 
+						<!-- Estado -->
+						<td>@item.EstadoCaso</td>
 
+						<!-- Fecha de cierre -->
+						<td>
+							@(item.TD_FechaCierre.HasValue
+                            ? item.TD_FechaCierre.Value.ToString("g")
+                            : "Resolviéndose")
+						</td>
+
+						<!-- Monto total -->
+						<td>
+							@(
+                        (item.MontoManoObra +
+                        item.ProductosSeleccionados.Sum(p => p.Cantidad * p.PrecioUnitario))
+                        .ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))
+                        )
+						</td>
+
+						<!-- Operaciones -->
 						<td>
 							<div class="btn-group">
-								
-								<a class="btn btn-secondary btn_details" href="@Url.Action("Details", "Caso", new { id = item.TN_IdCaso })">
+								<a class="btn btn-secondary btn_details " href="@Url.Action("Details", "Caso_Empleado", new { id = item.TN_IdCaso })">
 									<i class="fa-solid fa-circle-info"></i>
 								</a>
-
 							</div>
 						</td>
 					</tr>
 				}
-
 			</tbody>
 		</table>
-
 	</div>
-
 </div>
 
 
-
-<a class="btn btn-secondary btn_PDF" href="@Url.Action("ExportToPdf", "Caso")"><span><i class="fa-solid fa-file-pdf"></i> Exportar</span></a>
-<a class="btn btn-secondary btn_Excel" href="@Url.Action("ExportToExcel", "Caso", new { searchText = ViewBag.CurrentFilter })"><span><i class="fa-solid fa-file-excel"></i> Exportar</span></a>
-
-
-
-@if (ViewBag.CurrentFilter != null && Model.Any())
-{
-
-}
-
-@if (Model.Any())
-{
-	<div class="current-page-info datos_paginacion">
-		Página @ViewBag.PageNumber de @ViewBag.totalPages
-	</div>
-}
+<a class="btn btn-secondary btn_PDF" href="@Url.Action("ExportToPdf", "Caso_Empleado")">
+	<span><i class="fa-solid fa-file-pdf"></i> Exportar</span>
+</a>
+<a class="btn btn-secondary btn_Excel" href="@Url.Action("ExportToExcel", "Caso_Empleado", new { searchText = ViewBag.CurrentFilter })">
+	<span><i class="fa-solid fa-file-excel"></i> Exportar</span>
+</a>
 
 <div class="pagination-container datos_paginacion text-center">
 	@if (Model.Any())
 	{
+		<!-- Información de la página actual -->
+		<div class="current-page-info">
+			Página @ViewBag.PageNumber de @ViewBag.TotalPages
+		</div>
+
+		<br>
+		<!-- Botones de navegación -->
 		<ul class="pagination justify-content-center">
+			<!-- Botón para retroceder una página -->
 			@if (ViewBag.PageNumber > 1)
 			{
 				if (ViewBag.CurrentFilter != null)
 				{
 					<li>
-						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.PageNumber - 1, searchText = ViewBag.CurrentFilter })">
+						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.PageNumber - 1,selectEstado = ViewBag.SelectEstado })">
 							<i class="fa-solid fa-angle-left"></i>
 						</a>
 					</li>
@@ -212,32 +169,33 @@
 				if (ViewBag.CurrentFilter != null)
 				{
 					<li>
-						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.totalPages, searchText = ViewBag.CurrentFilter })">
+						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.TotalPages, selectEstado = ViewBag.SelectEstado })">
 							<i class="fa-solid fa-angle-left"></i>
-
 						</a>
 					</li>
 				}
 				else
 				{
 					<li>
-						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.totalPages })">
+						<a class="btn btn-secondary btn_angle_left" href="@Url.Action("Index", new { page = ViewBag.TotalPages })">
 							<i class="fa-solid fa-angle-left"></i>
 						</a>
 					</li>
 				}
 			}
 
+			<!-- Botón para regresar a la primera página -->
 			<li>
 				<a class="btn btn-secondary btn_home" href="@Url.Action("Index", new { page = 1, searchText = ViewBag.CurrentFilter })">
 					<i class="fas fa-home"></i>
 				</a>
 			</li>
 
-			@if (ViewBag.PageNumber < ViewBag.totalPages)
+			<!-- Botón para avanzar una página -->
+			@if (ViewBag.PageNumber < ViewBag.TotalPages)
 			{
 				<li>
-					<a class="btn btn-secondary btn_angle_right" href="@Url.Action("Index", new { page = ViewBag.PageNumber + 1, searchText = ViewBag.CurrentFilter })">
+					<a class="btn btn-secondary btn_angle_right" href="@Url.Action("Index", new { page = ViewBag.PageNumber + 1, selectEstado = ViewBag.SelectEstado })">
 						<i class="fa-solid fa-angle-right"></i>
 					</a>
 				</li>
@@ -245,7 +203,7 @@
 			else
 			{
 				<li>
-					<a class="btn btn-secondary btn_angle_right" href="@Url.Action("Index", new { page = 1, searchText = ViewBag.CurrentFilter })">
+					<a class="btn btn-secondary btn_angle_right" href="@Url.Action("Index", new { page = 1, selectEstado = ViewBag.SelectEstado })">
 						<i class="fa-solid fa-angle-right"></i>
 					</a>
 				</li>
@@ -254,16 +212,8 @@
 	}
 </div>
 
-
 <br />
 
-
-<div>
-	<a class="btn_back btn btn-secondary" href="@Url.Action("Index", "Home")">
-		<i class="fa fa-undo" aria-hidden="true"></i>
-
-
-	</a>
-</div>
-
-
+<a href="@Url.Action("Index", "Home_Empleado")" class="btn btn-secondary btn_back">
+	<i class="fa fa-undo"></i>
+</a>

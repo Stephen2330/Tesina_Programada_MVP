@@ -1,125 +1,134 @@
-﻿@model Soporte_averias.Models.TBL_Caso
-
+﻿@model Soporte_averias.Models.CasoCompletoViewModel
 
 @{
-	ViewBag.Title = "Detalles caso";
+	ViewBag.Title = "Detalles del caso";
 	Layout = "~/Views/Shared/_Layout_Empleado.cshtml";
 }
 
 <h2 class="barlow-regular barlow-semibold">@ViewBag.Title</h2>
 
 <div class="custom-card">
-	<h5 class="custom-card-header">
-		Caso
-	</h5>
+	<h5 class="custom-card-header">Caso</h5>
 	<div class="card-body">
-
+		<!-- Información general -->
 		<dl class="dl-horizontal titulo_dl">
+			<dt><i class="fa-solid fa-calendar-days"></i> Fecha de creación</dt>
+			<dd>@Model.TD_FechaCreacion.ToString("dd/MM/yyyy")</dd>
 
-			<dt>
-				<i class="fa-solid fa-calendar-days"></i>
-				Fecha creación de caso
-			</dt>
+			<dt><i class="fa-solid fa-city"></i> Municipalidad</dt>
+			<dd>@Model.MunicipalidadNombre</dd>
 
+			<dt><i class="fa-solid fa-circle-user"></i> Cliente</dt>
+			<dd>@Model.ClienteNombre (@Model.ClienteCorreo)</dd>
 
+			<dt><i class="fa-solid fa-note-sticky"></i> Descripción del caso</dt>
+			<dd>@Model.DescripcionCaso</dd>
+
+			<dt><i class="fa-solid fa-bell"></i> Prioridad</dt>
+			<dd>@Model.PrioridadNombre</dd>
+
+			<dt><i class="fa-solid fa-bars-progress"></i> Estado</dt>
+			<dd>@Model.EstadoCaso</dd>
+
+			<dt><i class="fa-solid fa-user"></i> Empleado asignado</dt>
+			<dd>@Model.UsuarioNombre @Model.UsuarioApellido</dd>
+
+			<dt><i class="fa-solid fa-calendar-days"></i> Fecha de cierre</dt>
 			<dd>
-				@Html.DisplayFor(model => model.TD_FechaCreacion)
+				@if (Model.TD_FechaCierre.HasValue)
+				{
+					@Model.TD_FechaCierre.Value.ToString("dd/MM/yyyy")
+				}
+				else
+				{
+					<span>Caso resolviéndose</span>
+				}
 			</dd>
-
-
-
-
-			<dt>
-				<i class="fa-solid fa-city"></i>
-
-				Municipalidad
-			</dt>
-
-			<dd>
-				@Html.DisplayFor(model => model.TBL_Municipalidad.TC_Nombre)
-			</dd>
-
-			<dt>
-				<i class="fa-solid fa-circle-user"></i>
-
-				Cliente
-			</dt>
-
-			<dd>
-				@Html.DisplayFor(model => model.TBL_Cliente.TC_Nombre)
-			</dd>
-			<dt>
-				<i class="fa-solid fa-boxes-stacked"></i>
-
-				Producto
-			</dt>
-
-			<dd>
-				@Html.DisplayFor(model => model.TBL_Producto.TC_Nombre)
-			</dd>
-
-
-			<dt>
-				<i class="fa-solid fa-note-sticky"></i>
-
-				Descripción de caso
-			</dt>
-			<dd>
-				@Html.DisplayFor(model => model.TBL_DescripcionCaso.TC_Descripcion)
-			</dd>
-
-			<dt>
-				<i class="fa-solid fa-bell"></i>
-
-				Prioridad de caso
-			</dt>
-			<dd>
-				@Html.DisplayFor(model => model.TBL_PrioridadCaso.TC_Nombre)
-			</dd>
-			<dt>
-				<i class="fa-solid fa-bars-progress"></i>
-
-				Estado de caso
-			</dt>
-
-			<dd>
-				@Html.DisplayFor(model => model.TBL_EstadoCaso.TC_Nombre)
-			</dd>
-			<dt>
-				<i class="fa-solid fa-user"></i>
-
-				Quien reporta el caso
-			</dt>
-
-			<dd>
-				@Html.DisplayFor(model => model.TBL_Usuario.TC_Nombre) @Html.DisplayFor(model => model.TBL_Usuario.TC_PrimerApellido)
-			</dd>
-
-			<dt>
-				<i class="fa-solid fa-calendar-days"></i>
-				Fecha cierre de caso
-			</dt>
-
-
-			<dd>@if (Model.TD_FechaCierre.HasValue)
-			{
-				@Html.DisplayFor(model => model.TD_FechaCierre)
-			}
-			else
-			{
-				<span>Caso resolviéndose</span>
-			}
-			</dd>
-
 		</dl>
-</div>
-</div>
-<div>
+
+		<hr />
+
+		<!-- Detalles de productos -->
+		@if (Model.ProductosSeleccionados.Any())
+		{
+			<h5>Productos Asignados</h5>
+			<table class="table table-bordered">
+				<thead>
+					<tr>
+						<th><i class="fa-solid fa-box"></i> Producto</th>
+						<th><i class="fa-solid fa-list-ol"></i> Cantidad</th>
+						<th><i class="fa-solid fa-money-bill-wave"></i> Precio unitario</th>
+						<th><i class="fa-solid fa-money-bill"></i> Monto total</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var producto in Model.ProductosSeleccionados)
+					{
+						<tr>
+							<td>@producto.NombreProducto</td>
+							<td>@producto.Cantidad</td>
+							<td>@producto.PrecioUnitario.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</td>
+							<td>@((producto.Cantidad * producto.PrecioUnitario).ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR")))</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		}
+		else
+		{
+			<span>Sin productos asignados</span>
+		}
+
+		<hr />
+
+		<!-- Costos -->
+		<h5>Costos</h5>
+		<dl class="dl-horizontal titulo_dl">
+			<dt><i class="fa-solid fa-box"></i> Total por productos</dt>
+			<dd>@Model.ProductosSeleccionados.Sum(p => p.Cantidad * p.PrecioUnitario).ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</dd>
+
+			<dt><i class="fa-solid fa-hand-holding-dollar"></i> Costo de mano de obra</dt>
+			<dd>@Model.MontoManoObra.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</dd>
+
+			<dt><i class="fa-solid fa-money-check-dollar"></i> Total del servicio</dt>
+			<dd>
+				@(
+                (Model.ProductosSeleccionados.Sum(p => p.Cantidad * p.PrecioUnitario) + Model.MontoManoObra)
+                .ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))
+            )
+			</dd>
+		</dl>
+	</div>
+
+	<hr />
+
+	<!-- Comentarios -->
+	<h5>Comentarios</h5>
+	<div class="custom-card">
+		@if (Model.Comentarios != null && Model.Comentarios.Any())
+		{
+			<ul class="list-group">
+				@foreach (var comentario in Model.Comentarios)
+				{
+					<li class="list-group-item">
+						<strong>@comentario.Usuario @comentario.UsuarioApellido:</strong> @comentario.Comentario
+						<br />
+						<small class="text-muted">@comentario.Fecha.ToString("g")</small>
+					</li>
+				}
+			</ul>
+		}
+		else
+		{
+			<p>No hay comentarios para este caso.</p>
+		}
+	</div>
 
 	
-
 </div>
-<a class="btn btn-secondary btn_back" href="@Url.Action("Index", "Caso")">
-	<i class="fa-solid fa-undo" aria-hidden="true"></i>
-</a>
 
+<div>
+	<a class="btn btn-secondary btn_back" href="@Url.Action("Index", "Caso_Empleado")">
+		<i class="fa-solid fa-undo" aria-hidden="true"></i>
+	</a>
+</div>

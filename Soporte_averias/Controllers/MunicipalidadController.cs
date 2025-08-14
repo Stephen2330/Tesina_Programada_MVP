@@ -79,7 +79,7 @@ namespace Soporte_averias.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "TN_IdMunicipalidad,TC_Nombre,TC_Descripcion")] TBL_Municipalidad tBL_Municipalidad)
+        public ActionResult Create([Bind(Include = "TN_IdMunicipalidad,TC_Nombre,TC_Descripcion, TN_Telefono, TC_Correo")] TBL_Municipalidad tBL_Municipalidad)
         {
             if (ModelState.IsValid)
             {
@@ -111,7 +111,7 @@ namespace Soporte_averias.Controllers
         // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "TN_IdMunicipalidad,TC_Nombre,TC_Descripcion")] TBL_Municipalidad tBL_Municipalidad)
+        public ActionResult Edit([Bind(Include = "TN_IdMunicipalidad,TC_Nombre,TC_Descripcion, TN_Telefono, TC_Correo")] TBL_Municipalidad tBL_Municipalidad)
         {
             if (ModelState.IsValid)
             {
@@ -153,7 +153,7 @@ namespace Soporte_averias.Controllers
 			//dividerCell.Border = PdfPCell.BOTTOM_BORDER; // Agrega un borde inferior a la celda
 
 			// Crear tabla en PDF
-			PdfPTable pdfTable = new PdfPTable(2);
+			PdfPTable pdfTable = new PdfPTable(4);
 			pdfTable.WidthPercentage = 100;
 
 
@@ -174,12 +174,25 @@ namespace Soporte_averias.Controllers
 			headerCell.HorizontalAlignment = Element.ALIGN_CENTER;
 			pdfTable.AddCell(headerCell);
 
+			headerCell = new PdfPCell(new Phrase("Teléfono", headerFont));
+			headerCell.BackgroundColor = headerBackgroundColor;
+			headerCell.HorizontalAlignment = Element.ALIGN_CENTER;
+			pdfTable.AddCell(headerCell);
+
+			headerCell = new PdfPCell(new Phrase("Correo", headerFont));
+			headerCell.BackgroundColor = headerBackgroundColor;
+			headerCell.HorizontalAlignment = Element.ALIGN_CENTER;
+			pdfTable.AddCell(headerCell);
+
 
 
 			foreach (var item in pagedActividad)
 			{
 				pdfTable.AddCell(item.TC_Nombre.ToString());
 				pdfTable.AddCell(item.TC_Descripcion.ToString());
+				pdfTable.AddCell(item.TN_Telefono.ToString());
+				pdfTable.AddCell(item.TC_Correo.ToString());
+
 
 			}
 
@@ -222,6 +235,8 @@ namespace Soporte_averias.Controllers
 				// Encabezados
 				worksheet.Cells[1, 1].Value = "Municipalidad";
 				worksheet.Cells[1, 2].Value = "Descripción";
+				worksheet.Cells[1, 3].Value = "Teléfono";
+				worksheet.Cells[1, 4].Value = "Correo";
 
 
 				// Aplicar formato a los encabezados
@@ -237,6 +252,8 @@ namespace Soporte_averias.Controllers
 				{
 					worksheet.Cells[i + 2, 1].Value = data[i].TC_Nombre.ToString();
 					worksheet.Cells[i + 2, 2].Value = data[i].TC_Descripcion.ToString();
+					worksheet.Cells[i + 2, 3].Value = data[i].TN_Telefono.ToString();
+					worksheet.Cells[i + 2, 4].Value = data[i].TC_Correo.ToString();
 
 				}
 

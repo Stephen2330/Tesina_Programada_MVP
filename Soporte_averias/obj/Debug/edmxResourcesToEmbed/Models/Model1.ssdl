@@ -14,6 +14,8 @@
     <Property Name="TN_IdUsuario" Type="int" />
     <Property Name="TD_FechaCreacion" Type="datetime" />
     <Property Name="TD_FechaCierre" Type="datetime" />
+    <Property Name="TN_CostoTotal" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="TN_TipoCaso" Type="varchar" MaxLength="50" />
   </EntityType>
   <EntityType Name="TBL_Cliente">
     <Key>
@@ -22,6 +24,18 @@
     <Property Name="TN_IdCliente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="TC_Nombre" Type="varchar" MaxLength="255" />
     <Property Name="TC_Descripcion" Type="varchar" MaxLength="255" />
+    <Property Name="TN_Telefono" Type="int" />
+    <Property Name="TC_Correo" Type="varchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="TBL_Comentario">
+    <Key>
+      <PropertyRef Name="TN_IdComentario" />
+    </Key>
+    <Property Name="TN_IdComentario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TN_IdCaso" Type="int" Nullable="false" />
+    <Property Name="TN_IdUsuario" Type="int" Nullable="false" />
+    <Property Name="TC_Comentario" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="TD_FechaComentario" Type="datetime" Nullable="false" />
   </EntityType>
   <EntityType Name="TBL_DescripcionCaso">
     <Key>
@@ -30,6 +44,17 @@
     <Property Name="TN_IdDescripcionCaso" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="TC_Descripcion" Type="varchar" MaxLength="255" />
     <Property Name="TC_Observacion" Type="varchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="TBL_DetalleProductoCaso">
+    <Key>
+      <PropertyRef Name="TN_IdDetalleProductoCaso" />
+    </Key>
+    <Property Name="TN_IdDetalleProductoCaso" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TN_IdCaso" Type="int" Nullable="false" />
+    <Property Name="TN_IdProducto" Type="int" Nullable="false" />
+    <Property Name="TN_Cantidad" Type="int" Nullable="false" />
+    <Property Name="TN_MontoManoObra" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="TN_MontoTotal" Type="decimal" Precision="10" Scale="2" Nullable="false" />
   </EntityType>
   <EntityType Name="TBL_EstadoCaso">
     <Key>
@@ -46,6 +71,8 @@
     <Property Name="TN_IdMunicipalidad" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="TC_Nombre" Type="varchar" MaxLength="255" />
     <Property Name="TC_Descripcion" Type="varchar" MaxLength="255" />
+    <Property Name="TN_Telefono" Type="int" />
+    <Property Name="TC_Correo" Type="varchar" MaxLength="255" />
   </EntityType>
   <EntityType Name="TBL_PrioridadCaso">
     <Key>
@@ -87,6 +114,54 @@
     <Property Name="TN_Telefono" Type="int" />
     <Property Name="TC_Clave" Type="varchar" MaxLength="255" />
   </EntityType>
+  <Association Name="FK__TBL_Comen__TN_Id__09746778">
+    <End Role="TBL_Caso" Type="Self.TBL_Caso" Multiplicity="1" />
+    <End Role="TBL_Comentario" Type="Self.TBL_Comentario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Caso">
+        <PropertyRef Name="TN_IdCaso" />
+      </Principal>
+      <Dependent Role="TBL_Comentario">
+        <PropertyRef Name="TN_IdCaso" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TBL_Comen__TN_Id__0A688BB1">
+    <End Role="TBL_Usuario" Type="Self.TBL_Usuario" Multiplicity="1" />
+    <End Role="TBL_Comentario" Type="Self.TBL_Comentario" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Usuario">
+        <PropertyRef Name="TN_IdUsuario" />
+      </Principal>
+      <Dependent Role="TBL_Comentario">
+        <PropertyRef Name="TN_IdUsuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DetalleCaso_Caso">
+    <End Role="TBL_Caso" Type="Self.TBL_Caso" Multiplicity="1" />
+    <End Role="TBL_DetalleProductoCaso" Type="Self.TBL_DetalleProductoCaso" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Caso">
+        <PropertyRef Name="TN_IdCaso" />
+      </Principal>
+      <Dependent Role="TBL_DetalleProductoCaso">
+        <PropertyRef Name="TN_IdCaso" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DetalleCaso_Producto">
+    <End Role="TBL_Producto" Type="Self.TBL_Producto" Multiplicity="1" />
+    <End Role="TBL_DetalleProductoCaso" Type="Self.TBL_DetalleProductoCaso" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBL_Producto">
+        <PropertyRef Name="TN_IdProducto" />
+      </Principal>
+      <Dependent Role="TBL_DetalleProductoCaso">
+        <PropertyRef Name="TN_IdProducto" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <Association Name="FK_TBL_Caso_TBL_Cliente">
     <End Role="TBL_Cliente" Type="Self.TBL_Cliente" Multiplicity="0..1" />
     <End Role="TBL_Caso" Type="Self.TBL_Caso" Multiplicity="*" />
@@ -232,13 +307,31 @@
   <EntityContainer Name="SOPORTEModelStoreContainer">
     <EntitySet Name="TBL_Caso" EntityType="Self.TBL_Caso" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_Cliente" EntityType="Self.TBL_Cliente" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_Comentario" EntityType="Self.TBL_Comentario" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_DescripcionCaso" EntityType="Self.TBL_DescripcionCaso" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TBL_DetalleProductoCaso" EntityType="Self.TBL_DetalleProductoCaso" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_EstadoCaso" EntityType="Self.TBL_EstadoCaso" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_Municipalidad" EntityType="Self.TBL_Municipalidad" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_PrioridadCaso" EntityType="Self.TBL_PrioridadCaso" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_Producto" EntityType="Self.TBL_Producto" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_Rol" EntityType="Self.TBL_Rol" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="TBL_Usuario" EntityType="Self.TBL_Usuario" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__TBL_Comen__TN_Id__09746778" Association="Self.FK__TBL_Comen__TN_Id__09746778">
+      <End Role="TBL_Caso" EntitySet="TBL_Caso" />
+      <End Role="TBL_Comentario" EntitySet="TBL_Comentario" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TBL_Comen__TN_Id__0A688BB1" Association="Self.FK__TBL_Comen__TN_Id__0A688BB1">
+      <End Role="TBL_Usuario" EntitySet="TBL_Usuario" />
+      <End Role="TBL_Comentario" EntitySet="TBL_Comentario" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DetalleCaso_Caso" Association="Self.FK_DetalleCaso_Caso">
+      <End Role="TBL_Caso" EntitySet="TBL_Caso" />
+      <End Role="TBL_DetalleProductoCaso" EntitySet="TBL_DetalleProductoCaso" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DetalleCaso_Producto" Association="Self.FK_DetalleCaso_Producto">
+      <End Role="TBL_Producto" EntitySet="TBL_Producto" />
+      <End Role="TBL_DetalleProductoCaso" EntitySet="TBL_DetalleProductoCaso" />
+    </AssociationSet>
     <AssociationSet Name="FK_TBL_Caso_TBL_Cliente" Association="Self.FK_TBL_Caso_TBL_Cliente">
       <End Role="TBL_Cliente" EntitySet="TBL_Cliente" />
       <End Role="TBL_Caso" EntitySet="TBL_Caso" />

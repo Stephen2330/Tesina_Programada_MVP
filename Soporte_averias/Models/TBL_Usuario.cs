@@ -19,18 +19,21 @@ namespace Soporte_averias.Models
         public TBL_Usuario()
         {
             this.TBL_Caso = new HashSet<TBL_Caso>();
+            this.TBL_Comentario = new HashSet<TBL_Comentario>();
         }
     
         public int TN_IdUsuario { get; set; }
 
-		[Required(ErrorMessage = "El rol es obligatorio")]
+		[Required(ErrorMessage = "Debe seleccionar un rol válido.")]
+		[Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar un rol válido.")]
 		public Nullable<int> TN_IdRol { get; set; }
 
-		[Required(ErrorMessage = "La cédula es obligatoria")]
-		public Nullable<int> TN_Cedula { get; set; }
+        [Required(ErrorMessage ="La cédula es obligatoria")]
 
-		[Required(ErrorMessage = "El nombre es obligatorio")]
-		public string TC_Nombre { get; set; }
+        public Nullable<int> TN_Cedula { get; set; }
+
+        [Required(ErrorMessage ="El nombre es obligatorio")]
+        public string TC_Nombre { get; set; }
 
 		[Required(ErrorMessage = "El primer apellido es obligatorio")]
 		public string TC_PrimerApellido { get; set; }
@@ -46,9 +49,11 @@ namespace Soporte_averias.Models
 
 		[Required(ErrorMessage = "La contraseña es obligatoria")]
 		public string TC_Clave { get; set; }
-
-		[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TBL_Caso> TBL_Caso { get; set; }
         public virtual TBL_Rol TBL_Rol { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TBL_Comentario> TBL_Comentario { get; set; }
     }
 }
